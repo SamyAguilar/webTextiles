@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textiles Oaxaqueños - Artesanía Zapoteca</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #D84A5D;
+            --color-secondary: #E8B4B8;
+            --color-accent: #8B1E3F;
+            --color-dark: #2C1810;
+            --color-light: #FFF8F5;
+            --color-white: #FFFFFF;
+            --color-border: #E5D5D0;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-light);
+            color: var(--color-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: var(--color-white);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-accent);
+            letter-spacing: -1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--color-dark);
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 30l15-15M30 30l-15 15M30 30l15 15M30 30l-15-15' stroke='rgba(255,255,255,0.1)' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--color-dark);
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .mission-vision {
+            background: var(--color-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .mission-vision h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 540px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 30px 30px 0 var(--color-secondary);
+        }
+
+        /* Products Grid */
+        .products-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--color-dark);
+            opacity: 0.7;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-details {
+            font-size: 0.9rem;
+            color: var(--color-dark);
+            opacity: 0.6;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .product-price {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-like, .btn-add-cart {
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .btn-like {
+            background: transparent;
+            border: 2px solid var(--color-border);
+            font-size: 1.25rem;
+        }
+
+        .btn-like.liked {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .btn-add-cart {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        /* Rating */
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stars {
+            color: #FFB800;
+            font-size: 1rem;
+        }
+
+        .rating-count {
+            font-size: 0.85rem;
+            color: var(--color-dark);
+            opacity: 0.6;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+            padding-top: 1rem;
+        }
+
+        .comment {
+            background: var(--color-light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .comment-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .add-comment {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .add-comment input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            font-family: var(--font-body);
+        }
+
+        .add-comment button {
+            padding: 0.75rem 1.5rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -500px;
+            top: 0;
+            width: 500px;
+            height: 100vh;
+            background: var(--color-white);
+            box-shadow: -5px 0 30px rgba(0,0,0,0.2);
+            transition: right 0.4s ease;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 2rem;
+            border-bottom: 2px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-accent);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--color-dark);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--color-border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--color-primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cart-footer {
+            padding: 2rem;
+            border-top: 2px solid var(--color-border);
+            background: var(--color-light);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-total .amount {
+            color: var(--color-primary);
+            font-family: var(--font-display);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: var(--color-accent);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 1999;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-dark);
+            color: var(--color-light);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            right: 2rem;
+            background: var(--color-accent);
+            color: white;
+            padding: 1.25rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            transition: bottom 0.4s ease;
+            z-index: 3000;
+            font-weight: 600;
+        }
+
+        .toast.show {
+            bottom: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .product-card:nth-child(7) { animation-delay: 0.7s; }
+        .product-card:nth-child(8) { animation-delay: 0.8s; }
+
+        /* Payment Modal */
+        .payment-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: var(--color-white);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            z-index: 2001;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .payment-modal.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .payment-header {
+            padding: 2rem;
+            border-bottom: 2px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .payment-header h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-accent);
+            margin: 0;
+        }
+
+        .close-payment {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--color-dark);
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+
+        .close-payment:hover {
+            opacity: 1;
+        }
+
+        .payment-body {
+            padding: 2rem;
+        }
+
+        .payment-method {
+            background: var(--color-light);
+            border: 3px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .payment-method:hover {
+            border-color: var(--color-primary);
+            background: var(--color-white);
+        }
+
+        .payment-method.selected {
+            border-color: var(--color-primary);
+            background: var(--color-white);
+            box-shadow: 0 4px 15px rgba(216, 74, 93, 0.2);
+        }
+
+        .payment-icon {
+            font-size: 2.5rem;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .payment-info h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--color-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .payment-info p {
+            font-size: 0.9rem;
+            color: var(--color-dark);
+            opacity: 0.7;
+            margin: 0;
+        }
+
+        .payment-details {
+            background: var(--color-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .payment-details.active {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+
+        .payment-summary {
+            background: var(--color-white);
+            border: 2px solid var(--color-primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .payment-summary h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .summary-row.total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            padding-top: 1rem;
+            border-top: 2px solid var(--color-border);
+            margin-top: 1rem;
+        }
+
+        .confirm-payment-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.3s;
+        }
+
+        .confirm-payment-btn:hover {
+            background: var(--color-accent);
+        }
+
+        .confirm-payment-btn:disabled {
+            background: var(--color-border);
+            cursor: not-allowed;
+        }
+
+        .oxxo-reference,
+        .bank-details {
+            background: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .reference-code {
+            font-family: monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            text-align: center;
+            padding: 1rem;
+            background: var(--color-light);
+            border-radius: 8px;
+            margin: 1rem 0;
+            letter-spacing: 2px;
+        }
+
+        .bank-info {
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border-left: 3px solid var(--color-primary);
+            padding-left: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-modal {
+                width: 95%;
+                max-height: 95vh;
+            }
+
+            .payment-header {
+                padding: 1.5rem;
+            }
+
+            .payment-body {
+                padding: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Textiles Oaxaqueños</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#inicio">Nosotros</a></li>
+                    <li><a href="dashboard.html" target="_blank">Dashboard</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" id="cartBtn">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="banner-content">
+            <h2>ENVÍO GRATUITO</h2>
+            <p>En compras superiores a $60,000</p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Artesanía Zapoteca Auténtica</h1>
+                <p>Preservamos la riqueza cultural zapoteca a través de prendas textiles artesanales elaboradas con amor, identidad y respeto por nuestras raíces.</p>
+                <div class="mission-vision">
+                    <h3>Misión</h3>
+                    <p>Preservar, valorar y difundir la riqueza cultural zapoteca a través de prendas textiles artesanales elaboradas con amor, identidad y respeto por nuestras raíces.</p>
+                    <h3 style="margin-top: 0.5rem;">Visión</h3>
+                    <p>Ser reconocidos como un referente en la promoción y comercialización de textiles zap
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="/image/textiles.jpg" alt="Textiles Oaxaqueños">
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="productos">
+        <div class="section-header">
+            <h2>Nuestros Productos</h2>
+            <p>Descubre nuestra colección de huipiles y enaguas artesanales</p>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Carrito</h2>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="amount" id="cartTotal">$0.00 MXN</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-header">
+            <h2>Método de Pago</h2>
+            <button class="close-payment" id="closePayment">✕</button>
+        </div>
+        <div class="payment-body">
+            <div class="payment-method" data-method="card">
+                <div class="payment-icon">💳</div>
+                <div class="payment-info">
+                    <h3>Tarjeta de Crédito/Débito</h3>
+                    <p>Visa, Mastercard, American Express</p>
+                </div>
+            </div>
+
+            <div class="payment-method" data-method="paypal">
+                <div class="payment-icon">🅿️</div>
+                <div class="payment-info">
+                    <h3>PayPal</h3>
+                    <p>Paga de forma segura con tu cuenta PayPal</p>
+                </div>
+            </div>
+
+            <div class="payment-method" data-method="oxxo">
+                <div class="payment-icon">🏪</div>
+                <div class="payment-info">
+                    <h3>OXXO</h3>
+                    <p>Paga en efectivo en cualquier tienda OXXO</p>
+                </div>
+            </div>
+
+            <div class="payment-method" data-method="bank">
+                <div class="payment-icon">🏦</div>
+                <div class="payment-info">
+                    <h3>Transferencia Bancaria</h3>
+                    <p>Realiza una transferencia directa</p>
+                </div>
+            </div>
+
+            <!-- Card Payment Details -->
+            <div class="payment-details" id="cardDetails">
+                <h3 style="font-family: var(--font-display); margin-bottom: 1rem;">Datos de la Tarjeta</h3>
+                <div class="form-group">
+                    <label>Número de Tarjeta</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div class="form-group">
+                    <label>Nombre del Titular</label>
+                    <input type="text" id="cardName" placeholder="Como aparece en la tarjeta">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha de Expiración</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" id="cardCVV" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- PayPal Details -->
+            <div class="payment-details" id="paypalDetails">
+                <h3 style="font-family: var(--font-display); margin-bottom: 1rem;">PayPal</h3>
+                <p style="text-align: center; padding: 2rem;">Serás redirigido a PayPal para completar tu pago de forma segura.</p>
+                <div style="text-align: center; font-size: 4rem;">🅿️</div>
+            </div>
+
+            <!-- OXXO Details -->
+            <div class="payment-details" id="oxxoDetails">
+                <h3 style="font-family: var(--font-display); margin-bottom: 1rem;">Pago en OXXO</h3>
+                <p>Acude a cualquier tienda OXXO y proporciona la siguiente referencia:</p>
+                <div class="oxxo-reference">
+                    <div class="reference-code" id="oxxoReference">Loading...</div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">El código de referencia se generará al confirmar tu pedido. Válido por 72 horas.</p>
+            </div>
+
+            <!-- Bank Transfer Details -->
+            <div class="payment-details" id="bankDetails">
+                <h3 style="font-family: var(--font-display); margin-bottom: 1rem;">Transferencia Bancaria</h3>
+                <div class="bank-details">
+                    <div class="bank-info">
+                        <strong>Banco:</strong> BBVA Bancomer
+                    </div>
+                    <div class="bank-info">
+                        <strong>Cuenta:</strong> 0123 4567 8901 2345
+                    </div>
+                    <div class="bank-info">
+                        <strong>CLABE:</strong> 012 180 00123456789012
+                    </div>
+                    <div class="bank-info">
+                        <strong>Beneficiario:</strong> Textiles Oaxaqueños S.A. de C.V.
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Por favor, incluye tu número de orden en la referencia de la transferencia.</p>
+            </div>
+
+            <!-- Payment Summary -->
+            <div class="payment-summary">
+                <h3>Resumen de Compra</h3>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="paymentSubtotal">$0.00 MXN</span>
+                </div>
+                <div class="summary-row">
+                    <span>Envío:</span>
+                    <span id="paymentShipping">GRATIS</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="paymentTotal">$0.00 MXN</span>
+                </div>
+            </div>
+
+            <button class="confirm-payment-btn" id="confirmPaymentBtn" disabled>
+                Selecciona un método de pago
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>Textiles Oaxaqueños</h3>
+                <p>Preservando la tradición textil del Istmo de Oaxaca</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">💬</a>
+                </div>
+            </div>
+            <div>
+                <h3>Enlaces</h3>
+                <p>Sobre Nosotros</p>
+                <p>Envíos</p>
+                <p>Contacto</p>
+            </div>
+            <div>
+                <h3>Contacto</h3>
+                <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3b52555d547b4f5e434f52575e48545a4315585456">[email&#160;protected]</a></p>
+                <p>Oaxaca, México</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="store.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

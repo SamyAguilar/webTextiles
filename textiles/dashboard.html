@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrativo</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3b82f6", // Blue-500
+              "background-light": "#f3f4f6", // Cool Gray-100
+              "background-dark": "#1f2937", // Gray-800
+              "card-light": "#ffffff",
+              "card-dark": "#374151", // Gray-700
+              "text-light-primary": "#1e3a8a", // Blue-900
+              "text-dark-primary": "#eff6ff", // Blue-50
+              "text-light-secondary": "#4b5563", // Gray-600
+              "text-dark-secondary": "#d1d5db", // Gray-300
+              "text-light-tertiary": "#6b7280", // Gray-500
+              "text-dark-tertiary": "#9ca3af", // Gray-400
+            },
+            fontFamily: {
+              display: ["Merriweather", "serif"],
+              sans: ["Lato", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1.5rem",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'Lato', sans-serif;
+      }
+
+      /* Animación para el pulso del indicador EN VIVO */
+      @keyframes pulse {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.2);
+        }
+      }
+
+      .animate-pulse-dot {
+        animation: pulse 2s infinite;
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen">
+    <div class="p-4 sm:p-6 md:p-8">
+        <main class="space-y-8">
+            <!-- Header -->
+            <div class="bg-card-light dark:bg-card-dark rounded-DEFAULT shadow-lg p-6 flex flex-wrap justify-between items-center gap-4">
+                <div>
+                    <h1 class="font-display font-black text-4xl md:text-5xl text-text-light-primary dark:text-text-dark-primary">Dashboard Administrativo</h1>
+                    <p class="text-text-light-secondary dark:text-text-dark-secondary mt-2">Última actualización: <span id="lastUpdate">--</span></p>
+                </div>
+                <div class="bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-sm font-bold px-4 py-2 rounded-full flex items-center space-x-2">
+                    <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse-dot"></span>
+                    <span>EN VIVO</span>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-card-light dark:bg-card-dark rounded-DEFAULT shadow-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-text-light-secondary dark:text-text-dark-secondary">Visitas a la página</h2>
+                        <p class="font-display font-black text-5xl text-primary dark:text-blue-400 mt-2" id="pageViews">0</p>
+                    </div>
+                    <p class="text-text-light-tertiary dark:text-text-dark-tertiary mt-4 text-sm">Total de visitas</p>
+                </div>
+
+                <div class="bg-card-light dark:bg-card-dark rounded-DEFAULT shadow-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-text-light-secondary dark:text-text-dark-secondary">Ventas Hoy</h2>
+                        <p class="font-display font-black text-5xl text-primary dark:text-blue-400 mt-2" id="todaySales">$0</p>
+                    </div>
+                    <p class="text-text-light-tertiary dark:text-text-dark-tertiary mt-4 text-sm" id="todayCount">0 transacciones</p>
+                </div>
+
+                <div class="bg-card-light dark:bg-card-dark rounded-DEFAULT shadow-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-text-light-secondary dark:text-text-dark-secondary">Ventas Esta Semana</h2>
+                        <p class="font-display font-black text-5xl text-primary dark:text-blue-400 mt-2" id="weeklySales">$0</p>
+                    </div>
+                    <p class="text-text-light-tertiary dark:text-text-dark-tertiary mt-4 text-sm" id="weeklyCount">0 transacciones</p>
+                </div>
+
+                <div class="bg-card-light dark:bg-card-dark rounded-DEFAULT shadow-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-text-light-secondary dark:text-text-dark-secondary">Ventas Este Mes</h2>
+                        <p class="font-display font-black text-5xl text-primary dark:text-blue-400 mt-2" id="monthlySales">$0</p>
+                    </div>
+                    <p class="text-text-light-tertiary dark:text-text-dark-tertiary mt-4 text-sm" id="monthlyCount">0 transacciones</p>
+                </div>
+            </div>
+
+            <!-- Thermometers -->
+            <div class="bg-card-light dark:bg-card-dark rounded-DEFAULT shadow-lg p-8">
+                <h2 class="font-display font-bold text-3xl text-center text-text-light-primary dark:text-text-dark-primary mb-12">Objetivos de Ventas</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <!-- Weekly Thermometer -->
+                    <div class="flex flex-col items-center">
+                        <div class="h-48 w-20 bg-gray-200 dark:bg-gray-600 rounded-full flex flex-col justify-end relative overflow-hidden">
+                            <div class="bg-gradient-to-t from-green-500 to-yellow-400 w-full rounded-full transition-all duration-1000 ease-out" id="weeklyThermo" style="height: 0%;"></div>
+                        </div>
+                        <p class="font-display font-bold text-text-light-primary dark:text-text-dark-primary mt-4">Ventas Semanales</p>
+                        <p class="text-lg font-bold text-primary dark:text-blue-400 mt-2" id="weeklyAmount">$0</p>
+                        <p class="text-sm text-text-light-tertiary dark:text-text-dark-tertiary" id="weeklyPercent">0%</p>
+                        <p class="text-xs text-text-light-tertiary dark:text-text-dark-tertiary mt-1">Meta: $50,000</p>
+                    </div>
+
+                    <!-- Monthly Thermometer -->
+                    <div class="flex flex-col items-center">
+                        <div class="h-48 w-20 bg-gray-200 dark:bg-gray-600 rounded-full flex flex-col justify-end relative overflow-hidden">
+                            <div class="bg-gradient-to-t from-green-500 to-yellow-400 w-full rounded-full transition-all duration-1000 ease-out" id="monthlyThermo" style="height: 0%;"></div>
+                        </div>
+                        <p class="font-display font-bold text-text-light-primary dark:text-text-dark-primary mt-4">Ventas Mensuales</p>
+                        <p class="text-lg font-bold text-primary dark:text-blue-400 mt-2" id="monthlyAmount">$0</p>
+                        <p class="text-sm text-text-light-tertiary dark:text-text-dark-tertiary" id="monthlyPercent">0%</p>
+                        <p class="text-xs text-text-light-tertiary dark:text-text-dark-tertiary mt-1">Meta: $200,000</p>
+                    </div>
+
+                    <!-- Yearly Thermometer -->
+                    <div class="flex flex-col items-center">
+                        <div class="h-48 w-20 bg-gray-200 dark:bg-gray-600 rounded-full flex flex-col justify-end relative overflow-hidden">
+                            <div class="bg-gradient-to-t from-green-500 to-yellow-400 w-full rounded-full transition-all duration-1000 ease-out" id="yearlyThermo" style="height: 0%;"></div>
+                        </div>
+                        <p class="font-display font-bold text-text-light-primary dark:text-text-dark-primary mt-4">Ventas Anuales</p>
+                        <p class="text-lg font-bold text-primary dark:text-blue-400 mt-2" id="yearlyAmount">$0</p>
+                        <p class="text-sm text-text-light-tertiary dark:text-text-dark-tertiary" id="yearlyPercent">0%</p>
+                        <p class="text-xs text-text-light-tertiary dark:text-text-dark-tertiary mt-1">Meta: $2,000,000</p>
+                    </div>
+
+                    <!-- Page Views Thermometer -->
+                    <div class="flex flex-col items-center">
+                        <div class="h-48 w-20 bg-gray-200 dark:bg-gray-600 rounded-full flex flex-col justify-end relative overflow-hidden">
+                            <div class="bg-gradient-to-t from-green-500 to-yellow-400 w-full rounded-full transition-all duration-1000 ease-out" id="viewsThermo" style="height: 0%;"></div>
+                        </div>
+                        <p class="font-display font-bold text-text-light-primary dark:text-text-dark-primary mt-4">Visitas a la Página</p>
+                        <p class="text-lg font-bold text-primary dark:text-blue-400 mt-2" id="viewsAmount">0</p>
+                        <p class="text-sm text-text-light-tertiary dark:text-text-dark-tertiary" id="viewsPercent">0%</p>
+                        <p class="text-xs text-text-light-tertiary dark:text-text-dark-tertiary mt-1">Meta: 1,000 visitas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Sales Table -->
+            <div class="bg-card-light dark:bg-card-dark rounded-DEFAULT shadow-lg p-8">
+                <h2 class="font-display font-bold text-3xl text-center text-text-light-primary dark:text-text-dark-primary mb-8">Ventas Recientes</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b-2 border-gray-200 dark:border-gray-600">
+                                <th class="text-left py-3 px-4 font-bold text-text-light-secondary dark:text-text-dark-secondary">ID</th>
+                                <th class="text-left py-3 px-4 font-bold text-text-light-secondary dark:text-text-dark-secondary">Fecha</th>
+                                <th class="text-left py-3 px-4 font-bold text-text-light-secondary dark:text-text-dark-secondary">Productos</th>
+                                <th class="text-left py-3 px-4 font-bold text-text-light-secondary dark:text-text-dark-secondary">Método de Pago</th>
+                                <th class="text-left py-3 px-4 font-bold text-text-light-secondary dark:text-text-dark-secondary">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center py-8 text-text-light-tertiary dark:text-text-dark-tertiary">No hay ventas registradas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="store.js"></script>
+    <script>
+        class Dashboard {
+            constructor() {
+                this.goals = {
+                    weekly: 50000,
+                    monthly: 200000,
+                    yearly: 2000000,
+                    views: 1000
+                };
+                
+                this.init();
+                this.setupRealtimeUpdates();
+            }
+
+            init() {
+                this.updateDashboard();
+                this.updateTimestamp();
+                setInterval(() => this.updateTimestamp(), 1000);
+            }
+
+            setupRealtimeUpdates() {
+                // Listen for localStorage changes (from main site)
+                window.addEventListener('storage', () => {
+                    this.updateDashboard();
+                });
+
+                // Also poll every 2 seconds to catch same-window updates
+                setInterval(() => {
+                    this.updateDashboard();
+                }, 2000);
+            }
+
+            updateDashboard() {
+                const store = new Store();
+                
+                // Update metrics
+                this.updateMetrics(store);
+                
+                // Update thermometers
+                this.updateThermometers(store);
+                
+                // Update sales table
+                this.updateSalesTable(store);
+            }
+
+            updateMetrics(store) {
+                // Page views
+                const pageViews = store.getPageViews();
+                document.getElementById('pageViews').textContent = pageViews.toLocaleString();
+
+                // Today's sales
+                const todaySales = store.getTodaySales();
+                const todayRevenue = store.getTotalRevenue(todaySales);
+                document.getElementById('todaySales').textContent = `$${todayRevenue.toLocaleString()}`;
+                document.getElementById('todayCount').textContent = `${todaySales.length} transacciones`;
+
+                // Weekly sales
+                const weeklySales = store.getWeeklySales();
+                const weeklyRevenue = store.getTotalRevenue(weeklySales);
+                document.getElementById('weeklySales').textContent = `$${weeklyRevenue.toLocaleString()}`;
+                document.getElementById('weeklyCount').textContent = `${weeklySales.length} transacciones`;
+
+                // Monthly sales
+                const monthlySales = store.getMonthlySales();
+                const monthlyRevenue = store.getTotalRevenue(monthlySales);
+                document.getElementById('monthlySales').textContent = `$${monthlyRevenue.toLocaleString()}`;
+                document.getElementById('monthlyCount').textContent = `${monthlySales.length} transacciones`;
+            }
+
+            updateThermometers(store) {
+                // Weekly thermometer
+                const weeklyRevenue = store.getTotalRevenue(store.getWeeklySales());
+                this.updateThermometer('weekly', weeklyRevenue, this.goals.weekly);
+
+                // Monthly thermometer
+                const monthlyRevenue = store.getTotalRevenue(store.getMonthlySales());
+                this.updateThermometer('monthly', monthlyRevenue, this.goals.monthly);
+
+                // Yearly thermometer
+                const yearlyRevenue = store.getTotalRevenue(store.getYearlySales());
+                this.updateThermometer('yearly', yearlyRevenue, this.goals.yearly);
+
+                // Page views thermometer
+                const pageViews = store.getPageViews();
+                this.updateThermometer('views', pageViews, this.goals.views, false);
+            }
+
+            updateThermometer(type, value, goal, isCurrency = true) {
+                const percentage = Math.min((value / goal) * 100, 100);
+                const thermoFill = document.getElementById(`${type}Thermo`);
+                const amountEl = document.getElementById(`${type}Amount`);
+                const percentEl = document.getElementById(`${type}Percent`);
+
+                // Update thermometer fill with smooth transition
+                thermoFill.style.height = `${percentage}%`;
+
+                // Update values
+                if (isCurrency) {
+                    amountEl.textContent = `$${value.toLocaleString()}`;
+                } else {
+                    amountEl.textContent = value.toLocaleString();
+                }
+                percentEl.textContent = `${percentage.toFixed(1)}%`;
+
+                // Change color based on percentage using Tailwind classes
+                thermoFill.className = 'w-full rounded-full transition-all duration-1000 ease-out ';
+                if (percentage >= 100) {
+                    thermoFill.className += 'bg-gradient-to-t from-green-500 to-green-400';
+                } else if (percentage >= 75) {
+                    thermoFill.className += 'bg-gradient-to-t from-green-500 to-yellow-400';
+                } else if (percentage >= 50) {
+                    thermoFill.className += 'bg-gradient-to-t from-yellow-400 to-orange-400';
+                } else {
+                    thermoFill.className += 'bg-gradient-to-t from-red-500 to-orange-400';
+                }
+            }
+
+            updateSalesTable(store) {
+                const tbody = document.getElementById('salesTableBody');
+                const recentSales = store.sales.slice(-10).reverse();
+
+                if (recentSales.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-text-light-tertiary dark:text-text-dark-tertiary">No hay ventas registradas</td></tr>';
+                    return;
+                }
+
+                const paymentMethodIcons = {
+                    'card': '💳 Tarjeta',
+                    'paypal': '🅿️ PayPal',
+                    'oxxo': '🏪 OXXO',
+                    'bank': '🏦 Transferencia'
+                };
+
+                tbody.innerHTML = recentSales.map((sale, index) => {
+                    const date = new Date(sale.date);
+                    const dateStr = date.toLocaleDateString('es-MX', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    const itemsStr = sale.items.map(item => 
+                        `${item.name} (x${item.quantity})`
+                    ).join(', ');
+
+                    const paymentMethodDisplay = paymentMethodIcons[sale.paymentMethod] || '❓ ' + (sale.paymentMethod || 'No especificado');
+
+                    return `
+                        <tr class="border-b border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700">
+                            <td class="py-3 px-4 text-text-light-primary dark:text-text-dark-primary">#${sale.id.toString().slice(-6)}</td>
+                            <td class="py-3 px-4 text-text-light-secondary dark:text-text-dark-secondary">${dateStr}</td>
+                            <td class="py-3 px-4 text-text-light-secondary dark:text-text-dark-secondary">${itemsStr}</td>
+                            <td class="py-3 px-4 text-text-light-secondary dark:text-text-dark-secondary">${paymentMethodDisplay}</td>
+                            <td class="py-3 px-4 font-bold text-primary dark:text-blue-400">$${sale.total.toLocaleString()} MXN</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            updateTimestamp() {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('es-MX', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                document.getElementById('lastUpdate').textContent = timeStr;
+            }
+        }
+
+        // Initialize dashboard
+        const dashboard = new Dashboard();
+    </script>
+</body>
+</html>
